@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Facundo García Rosselli</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333333;
+            line-height: 1.5;
+            background-color: #f4f4f4;
+            padding: 40px 20px;
+        }
+        .cv-container {
+            max-width: 850px;
+            background: #ffffff;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 40px 35px;
+        }
+        .skills-subtitle {
+            font-size: 1rem;
+            color: #212529;
+            margin-bottom: 12px;
+            margin-top: 18px;
+        }
+        .skills-subtitle:first-of-type {
+            margin-top: 0;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: #495057;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        .main-content {
+            width: 100%;
+        }
+        .header {
+            margin-bottom: 35px;
+        }
+        .header h1 {
+            font-size: 2.4rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .header h2 {
+            font-size: 1.2rem;
+            color: #6c757d;
+            font-weight: 400;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .summary {
+            font-size: 0.95rem;
+            color: #495057;
+            text-align: justify;
+        }
+        .section-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 5px;
+        }
+        .main-content h3 {
+            font-size: 1.25rem;
+            color: #212529;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        .timeline-date {
+            width: 25%;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #212529;
+            padding-top: 2px;
+        }
+        .timeline-body {
+            width: 75%;
+        }
+        .job-title, .degree-title {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+        .institution {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #6c757d;
+            margin-bottom: 8px;
+        }
+        .timeline-body ul {
+            list-style-type: disc;
+            padding-left: 18px;
+        }
+        .timeline-body li {
+            font-size: 0.9rem;
+            color: #495057;
+            margin-bottom: 6px;
+            text-align: justify;
+        }
+        .contact-details p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+        .contact-details p strong {
+            display: inline-block;
+            min-width: 70px;
+            color: #212529;
+        }
+        .contact-details a {
+            color: #495057;
+            text-decoration: none;
+        }
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-container">
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content">
+        
+        <div class="header">
+            <h1>Facundo García Rosselli</h1>
+            <h2>Software Engineering Student</h2>
+            <p class="summary">
+                Passionate about building impactful and scalable software solutions. Always eager to learn, grow, and tackle new challenges in software engineering, blockchain and AI integration.
+            </p>
+        </div>
+        
+        <!-- SKILLS -->
+        <div class="section-title-wrapper">
+            <h3>Skills</h3>
+        </div>
+        
+        <h4 class="skills-subtitle">Soft Skills</h4>
+        <div class="tech-tags">
+            <span class="tag">Problem-solving</span>
+            <span class="tag">Teamwork and collaboration</span>
+            <span class="tag">Organization and time management</span>
+            <span class="tag">Calm under pressure</span>
+        </div>
+        
+        <h4 class="skills-subtitle">Technical Skills</h4>
+        
+        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px; margin-top:0;">Languages</h5>
+        <div class="tech-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">Python</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Rust</span>
+        </div>
+        
+        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px;">Frameworks</h5>
+        <div class="tech-tags">
+            <span class="tag">Express</span>
+            <span class="tag">Axum / Diesel</span>
+            <span class="tag">Svelte</span>
+        </div>
+        
+        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px;">Other</h5>
+        <div class="tech-tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">AWS (EC2, VPC, Auto Scaling, S3, IAM)</span>
+            <span class="tag">Git</span>
+        </div>
+        
+        <!-- HISTORIAL LABORAL -->
+        <div class="section-title-wrapper">
+            <h3>Work History</h3>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-date">2026-03 - Current</div>
+            <div class="timeline-body">
+                <div class="job-title">IT Support and Management</div>
+                <div class="institution">AWS Student Builder Group Austral, Buenos Aires, Argentina</div>
+                <ul>
+                    <li>Worked independently and collaboratively in a team environment.</li>
+                    <li>Adquired strong organizational and time management skills while managing multiple projects.</li>
+                    <li>Proven ability to learn quickly and adapt to new situations.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-date">2025-08 - Current</div>
+            <div class="timeline-body">
+                <div class="job-title">Electronics System Developer</div>
+                <div class="institution">Austral Aerospace Team, Buenos Aires, Argentina</div>
+                <ul>
+                    <li>Collaborated with different teams to gather requirements and define project scope.</li>
+                    <li>Developed software for data acquisition and real-time processing in a rocket prototype.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- EDUCACIÓN -->
+        <div class="section-title-wrapper">
+            <h3>Education</h3>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-date">Expected in 2028-12</div>
+            <div class="timeline-body">
+                <div class="degree-title">Software Engineering</div>
+                <div class="institution">Universidad Austral - Pilar, Buenos Aires</div>
+                <ul>
+                    <li>AWS Student Builder Group Core Team</li>
+                    <li>Austral AeroSpace Team</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-date">2023-11</div>
+            <div class="timeline-body">
+                <div class="degree-title">High School Diploma</div>
+                <div class="institution">Colegio Santa María - Pilar, Buenos Aires</div>
+                <ul>
+                    <li>Appointed School Captain (2023), representing the school values and organizing school-wide events.</li>
+                    <li>Competed in the National Mathematics Olympiad, ranking among the top student nationwide.</li>
+                    <li>Achieved an 'A' grade in A-Level Mathematics, demonstrating advanced proficiency in calculus, statistics and algebra.</li>
+                </ul>
+            </div>
+        </div>
+        
+    <!-- PROYECTOS -->
+    <div class="section-title-wrapper">
+        <h3>Projects</h3>
+    </div>
+    
+    <div class="timeline-item">
+        <div class="timeline-date">2025-12 - Current</div>
+        <div class="timeline-body">
+            <div class="job-title">Lemipay</div>
+            <div class="institution">Rust, Web3, Typescript, Axum, Diesel</div>
+            <ul>
+                <li>An expense-sharing and group-treasury app for friends to pool funds and invest, featuring Web3 and blockchain integration</li>
+                <li>github.com/LemiPay</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="timeline-date">2025-09 - 2025-11</div>
+        <div class="timeline-body">
+            <div class="job-title">MovieWeb</div>
+            <div class="institution">Node.js, Express, Postgres SQL, React, MongoDB</div>
+            <ul>
+                <li>MovieWeb is a full-stack web application built with Node.js that implements a hybrid database system, utilizing PostgreSQL for the relational management of movies, cast, and users, and MongoDB to flexibly store the real-time user activity feed</li>
+                <li>github.com/lulibetelu/MovieWebProject</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- CONTACT -->
+    <div class="section-title-wrapper">
+        <h3>Contact</h3>
+    </div>
+    <div class="contact-details">
+        <p><strong>Phone</strong> +541170087467</p>
+        <p><strong>E-mail</strong> facugarciar@gmail.com</p>
+        <p><strong>GitHub</strong> <a href="https://github.com/Facugarciar0805">github.com/Facugarciar0805</a></p>
+        <p><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/facundo-garcia-rosselli/">linkedin.com/in/facundo-garcia-rosselli</a></p>
+    </div>
+    
+    </div>
+</div>
+
+</body>
+</html>

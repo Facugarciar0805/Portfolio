@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Facundo García Rosselli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #141517;
+    --bg2: #1c1d20;
+    --bg3: #25262b;
+    --text: #e8e6e1;
+    --muted: #a09e98;
+    --subtle: #7a7974;
+    --accent: #e8e6e1;
+    --border: #2a2b2e;
+    --border-h: #3d3e42;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --radius: 10px;
+    --radius-sm: 5px;
+    --max-w: 1080px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(20, 21, 23, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 3rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text) !important;
+    border: 1px solid var(--border-h);
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-sm);
+    transition: background 0.2s, border-color 0.2s !important;
+  }
+  .nav-cta:hover {
+    background: var(--bg2) !important;
+    border-color: var(--text) !important;
+    color: var(--text) !important;
+  }
+  .nav-lang {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted) !important;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-lang:hover {
+    color: var(--text) !important;
+    border-color: var(--border-h);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+  section { padding: 7rem 0; }
+
+  /* ── SECTION LABEL ── */
+  .section-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--subtle);
+    letter-spacing: 0.12em;
+  }
+  .section-line {
+    width: 32px;
+    height: 1px;
+    background: var(--border-h);
+  }
+  .section-title-sm {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    padding-top: 10rem;
+    padding-bottom: 7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 4rem;
+    align-items: end;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 6px #4ade8088;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.75rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .hero-desc {
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    padding: 0.7rem 1.6rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    padding: 0.7rem 1.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+  .hero-sidebar {
+    padding-left: 3rem;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding-bottom: 0.5rem;
+  }
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--subtle);
+    letter-spacing: 0.05em;
+  }
+  .hero-divider { width: 100%; height: 1px; background: var(--border); }
+
+  /* ── ABOUT ── */
+  #about { border-bottom: 1px solid var(--border); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 5rem;
+  }
+  .about-left { }
+  .about-label {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    color: var(--text);
+  }
+  .about-label em { font-style: italic; color: var(--muted); display: block; }
+  .about-right p {
+    font-size: 15.5px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .about-right p:last-of-type { margin-bottom: 2rem; }
+
+  .skills-section { margin-top: 2.5rem; }
+  .skills-heading {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--subtle);
+    margin-bottom: 1rem;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+  }
+  .skill-item {
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .skill-item:hover {
+    background: var(--bg2);
+    border-color: var(--border-h);
+    color: var(--text);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { border-bottom: 1px solid var(--border); }
+  .projects-list { display: flex; flex-direction: column; }
+  .project-row {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    position: relative;
+  }
+  .project-row:first-child { border-top: 1px solid var(--border); }
+  .project-row:hover { background: var(--bg2); margin: 0 -1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; border-radius: var(--radius); border-bottom-color: transparent; border-top-color: transparent; }
+  .project-row:hover + .project-row { border-top-color: transparent; }
+
+  .project-index {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--subtle);
+    font-style: italic;
+    padding-top: 3px;
+  }
+  .project-body { }
+  .project-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 540px;
+    margin-bottom: 1rem;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .project-tag {
+    font-size: 11.5px;
+    color: var(--subtle);
+    background: var(--bg3);
+    padding: 0.2rem 0.65rem;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+  }
+  .project-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+    padding-top: 3px;
+    min-width: 90px;
+  }
+  .project-link {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: color 0.2s;
+  }
+  .project-link:hover { color: var(--text); }
+  .project-link-arrow { font-size: 10px; }
+  .project-featured-badge {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border-h);
+    background: var(--bg2);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+  }
+
+  /* ── CONTACT ── */
+  #contact { }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contact-left h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.25rem;
+  }
+  .contact-left h2 em { font-style: italic; color: var(--muted); }
+  .contact-left p {
+    font-size: 14.5px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.85;
+    margin-bottom: 2rem;
+  }
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .contact-link:hover {
+    border-color: var(--text);
+    background: var(--bg2);
+    transform: translateX(4px);
+  }
+  .contact-link-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .contact-link-icon {
+    width: 34px; height: 34px;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .contact-link-info { }
+  .contact-link-platform {
+    font-size: 11px;
+    color: var(--subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .contact-link-value {
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .contact-link-arrow { color: var(--subtle); font-size: 14px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--subtle);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.18s; }
+  .d3 { animation-delay: 0.30s; }
+  .d4 { animation-delay: 0.42s; }
+  .d5 { animation-delay: 0.54s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.75rem; }
+    .container { padding: 0 1.75rem; }
+    section { padding: 5rem 0; }
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-sidebar {
+      padding-left: 0; border-left: none;
+      border-top: 1px solid var(--border); padding-top: 2rem;
+      flex-direction: row; flex-wrap: wrap; gap: 2rem;
+    }
+    .hero-divider { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.75rem; }
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 2.4rem; }
+    .nav-links { display: none; }
+    .project-row { grid-template-columns: 32px 1fr; }
+    .project-actions { display: none; }
+    .project-row:hover { margin: 0; padding-left: 0; padding-right: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">FGR</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav.about">About</a></li>
+    <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+    <li><a href="Facundo_Garcia_Rosselli_CV.html" class="nav-cta" data-i18n="nav.cv">CV</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    <li><a href="#" id="lang-toggle" class="nav-lang">ES</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag fade d1" data-i18n="hero.tag">Available for projects</div>
+        <h1 class="fade d2">
+          <span data-i18n="hero.title.line1">Facundo Garcia Rosselli</span><br>
+          <em><span data-i18n="hero.title.line2">Software Engineering Student</span></em>
+        </h1>
+        <div class="hero-ctas fade d4">
+          <a href="Facundo_Garcia_Rosselli_CV.html" class="btn-primary" data-i18n="hero.cta.cv">View CV</a>
+          <a href="#projects" class="btn-ghost" data-i18n="hero.cta.projects">View Projects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="section-meta">
+          <span class="section-num">01</span>
+          <span class="section-line"></span>
+          <span class="section-title-sm" data-i18n="about.meta">About me</span>
+        </div>
+        <h2 class="about-label">
+          <span data-i18n="about.label.line1">I build things</span>
+          <em><span data-i18n="about.label.line2">that matter.</span></em>
+        </h2>
+      </div>
+      <div class="about-right">
+        <p data-i18n="about.p1">
+          Software Engineering student at Universidad Austral, passionate
+          about learning, building, and adapting to a fast-changing world.
+          Deeply interested in cloud infrastructure, blockchain, bitcoin,
+          and the problems they can solve.
+        </p>
+        <p data-i18n="about.p2">
+          Active member of the AWS Student Builder Group (Core Team),
+          where we train, learn, and then teach AWS services to other
+          students.
+        </p>
+        <p data-i18n="about.p3">
+          Active member of the Austral Aerospace Team, where I develop
+          software for data acquisition and real-time processing in a
+          rocket prototype.
+        </p>
+        <p data-i18n="about.p4">
+          I stand out for my problem-solving skills, teamwork, and ability
+          to stay calm under pressure. Looking for opportunities to
+          contribute to challenging projects while continuing to develop
+          my technical and professional skills.
+        </p>
+        <div class="skills-section">
+          <div class="skills-heading" data-i18n="skills.languages">Languages</div>
+          <div class="skills-grid">
+            <div class="skill-item">Java</div>
+            <div class="skill-item">Kotlin</div>
+            <div class="skill-item">Python</div>
+            <div class="skill-item">Rust</div>
+
+            <div class="skill-item">TypeScript</div>
+          </div>
+          <div class="skills-section" style="margin-top:1.25rem;">
+            <div class="skills-heading" data-i18n="skills.frameworks">Frameworks</div>
+            <div class="skills-grid">
+              <div class="skill-item">Express</div>
+              <div class="skill-item">Axum / Diesel</div>
+              <div class="skill-item">Svelte</div>
+              <div class="skill-item">React</div>
+            </div>
+          </div>
+          <div class="skills-section" style="margin-top:1.25rem;">
+            <div class="skills-heading" data-i18n="skills.tools">Other tools</div>
+            <div class="skills-grid">
+              <div class="skill-item">PostgreSQL</div>
+              <div class="skill-item">MongoDB</div>
+              <div class="skill-item">AWS</div>
+              <div class="skill-item">Git</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-meta">
+      <span class="section-num">02</span>
+      <span class="section-line"></span>
+      <span class="section-title-sm" data-i18n="projects.meta">Projects</span>
+    </div>
+    <div class="projects-list">
+
+      <div class="project-row">
+        <div class="project-index">01</div>
+        <div class="project-body">
+          <div class="project-featured-badge" data-i18n="projects.featured">Featured</div>
+          <div class="project-name">Lemipay</div>
+          <p class="project-desc" data-i18n="projects.01.desc">
+            An expense-sharing and group-treasury app for friends to pool
+            funds and invest, featuring Web3 and blockchain integration.
+            Built with Rust, Axum and TypeScript.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Rust</span>
+            <span class="project-tag">Web3</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Axum</span>
+            <span class="project-tag">Diesel</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/LemiPay" class="project-link"><span data-i18n="projects.github">GitHub</span> <span class="project-link-arrow">↗</span></a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="project-index">02</div>
+        <div class="project-body">
+          <div class="project-name">MovieWeb</div>
+          <p class="project-desc" data-i18n="projects.02.desc">
+            Full-stack web application with a hybrid database system:
+            PostgreSQL for relational management of movies, cast and
+            users, and MongoDB to store the real-time activity feed.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">PostgreSQL</span>
+            <span class="project-tag">React</span>
+            <span class="project-tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/lulibetelu/MovieWebProject" class="project-link"><span data-i18n="projects.github">GitHub</span> <span class="project-link-arrow">↗</span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-meta">
+      <span class="section-num">03</span>
+      <span class="section-line"></span>
+      <span class="section-title-sm" data-i18n="contact.meta">Contact</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2>
+          <span data-i18n="contact.heading.line1">Have something</span><br>
+          <em><span data-i18n="contact.heading.line2">in mind?</span></em>
+        </h2>
+        <p data-i18n="contact.desc">
+          I'm open to full-time roles, freelance and interesting projects.
+          If what you're building needs solid systems, let's talk.
+        </p>
+        <a href="mailto:facugarciar@gmail.com" class="btn-primary" data-i18n="contact.cta">Send email</a>
+      </div>
+      <div class="contact-right">
+        <a href="mailto:facugarciar@gmail.com" class="contact-link">
+          <div class="contact-link-left">
+            <div class="contact-link-icon">✉</div>
+            <div class="contact-link-info">
+              <span class="contact-link-platform">Email</span>
+              <span class="contact-link-value">facugarciar@gmail.com</span>
+            </div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://github.com/Facugarciar0805" class="contact-link">
+          <div class="contact-link-left">
+            <div class="contact-link-icon">GH</div>
+            <div class="contact-link-info">
+              <span class="contact-link-platform">GitHub</span>
+              <span class="contact-link-value">github.com/Facugarciar0805</span>
+            </div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/facundo-garcia-rosselli/" class="contact-link">
+          <div class="contact-link-left">
+            <div class="contact-link-icon">in</div>
+            <div class="contact-link-info">
+              <span class="contact-link-platform">LinkedIn</span>
+              <span class="contact-link-value">linkedin.com/in/facundo-garcia-rosselli</span>
+            </div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Facundo García Rosselli</span>
+  <span>Buenos Aires, Argentina</span>
+</footer>
+
+<script>
+const translations = {
+  es: {
+    'nav.about': 'Sobre mí',
+    'nav.projects': 'Proyectos',
+    'nav.cv': 'CV',
+    'nav.contact': 'Contacto',
+    'hero.tag': 'Disponible para proyectos',
+    'hero.title.line1': 'Software Engineering Student',
+    'hero.title.line2': 'Estudiante de Ingeniería Informatica',
+    'hero.desc': 'Apasionado por construir soluciones de software escalables. Me interesa la intersección entre software engineering, blockchain e integración de IA.',
+    'hero.cta.cv': 'Ver CV',
+    'hero.cta.projects': 'Ver proyectos',
+    'hero.stat.projects': 'Proyectos destacados',
+    'hero.stat.orgs': 'Organizaciones activas',
+    'hero.stat.langs': 'Lenguajes de programación',
+    'about.meta': 'Sobre mí',
+    'about.label.line1': 'Construyo cosas',
+    'about.label.line2': 'que importan.',
+    'about.p1': 'Estudiante de Ingeniería en Software en la Universidad Austral, apasionado por aprender, construir y adaptarme al mundo tan cambiante. Muy interesado por la nube y construir soluciones de infraestructura en ella. También me interesa cómo funciona la blockchain, bitcoin y la cantidad de problemas que puede solucionar.',
+    'about.p2': 'Miembro activo del AWS Student Builder Group (Core Team) en el cual nos capacitamos, aprendemos y luego enseñamos acerca de los servicios de AWS a otros estudiantes.',
+    'about.p3': 'Miembro activo del Austral Aerospace Team, donde desarrollo software para adquisición de datos y procesamiento en tiempo real en un prototipo de cohete.',
+    'about.p4': 'Me destaco por mi capacidad de resolver problemas, trabajar en equipo y mantener la calma bajo presión. Busco oportunidades donde pueda contribuir a proyectos desafiantes mientras sigo desarrollando mis habilidades técnicas y profesionales.',
+    'skills.languages': 'Lenguajes',
+    'skills.frameworks': 'Frameworks',
+    'skills.tools': 'Otras herramientas',
+    'projects.meta': 'Proyectos',
+    'projects.featured': 'Destacado',
+    'projects.01.desc': 'Aplicación de gastos compartidos y tesorería grupal para que amigos junten fondos e inviertan, con integración Web3 y blockchain. Construida con Rust, Axum y TypeScript.',
+    'projects.02.desc': 'Aplicación web full-stack con sistema de base de datos híbrido: PostgreSQL para el manejo relacional de películas, reparto y usuarios, y MongoDB para almacenar el feed de actividad en tiempo real.',
+    'projects.github': 'GitHub',
+    'contact.meta': 'Contacto',
+    'contact.heading.line1': '¿Tenés algo',
+    'contact.heading.line2': 'en mente?',
+    'contact.desc': 'Estoy abierto a roles full-time, freelance y proyectos interesantes. Si lo que estás construyendo requiere sistemas sólidos, hablemos.',
+    'contact.cta': 'Enviar email',
+  }
+};
+
+const DEFAULT_LANG = 'en';
+let currentLang = localStorage.getItem('lang') || DEFAULT_LANG;
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (lang === 'en') {
+      el.textContent = el.getAttribute('data-i18n-en') || el.textContent;
+    } else {
+      if (!el.hasAttribute('data-i18n-en')) {
+        el.setAttribute('data-i18n-en', el.textContent);
+      }
+      el.textContent = translations[lang][key] || key;
+    }
+  });
+  document.getElementById('lang-toggle').textContent = lang === 'en' ? 'ES' : 'EN';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('lang-toggle').addEventListener('click', e => {
+    e.preventDefault();
+    setLang(currentLang === 'en' ? 'es' : 'en');
+  });
+  setLang(currentLang);
+});
+</script>
+</body>
+</html>
