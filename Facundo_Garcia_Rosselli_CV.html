@@ -139,9 +139,32 @@
         .contact-details a:hover {
             text-decoration: underline;
         }
+        .lang-toggle {
+            position: fixed;
+            top: 16px;
+            right: 24px;
+            z-index: 100;
+            font-size: 12px;
+            font-weight: 500;
+            color: #6c757d;
+            background: #fff;
+            border: 1px solid #dee2e6;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .lang-toggle:hover {
+            border-color: #212529;
+            color: #212529;
+        }
     </style>
 </head>
 <body>
+
+<a href="#" id="lang-toggle" class="lang-toggle">ES</a>
 
 <div class="cv-container">
     
@@ -150,28 +173,28 @@
         
         <div class="header">
             <h1>Facundo García Rosselli</h1>
-            <h2>Software Engineering Student</h2>
-            <p class="summary">
+            <h2 data-i18n="cv.subtitle">Software Engineering Student</h2>
+            <p class="summary" data-i18n="cv.summary">
                 Passionate about building impactful and scalable software solutions. Always eager to learn, grow, and tackle new challenges in software engineering, blockchain and AI integration.
             </p>
         </div>
         
         <!-- SKILLS -->
         <div class="section-title-wrapper">
-            <h3>Skills</h3>
+            <h3 data-i18n="cv.skills.title">Skills</h3>
         </div>
         
-        <h4 class="skills-subtitle">Soft Skills</h4>
+        <h4 class="skills-subtitle" data-i18n="cv.skills.soft">Soft Skills</h4>
         <div class="tech-tags">
-            <span class="tag">Problem-solving</span>
-            <span class="tag">Teamwork and collaboration</span>
-            <span class="tag">Organization and time management</span>
-            <span class="tag">Calm under pressure</span>
+            <span class="tag" data-i18n="cv.skills.soft.1">Problem-solving</span>
+            <span class="tag" data-i18n="cv.skills.soft.2">Teamwork and collaboration</span>
+            <span class="tag" data-i18n="cv.skills.soft.3">Organization and time management</span>
+            <span class="tag" data-i18n="cv.skills.soft.4">Calm under pressure</span>
         </div>
         
-        <h4 class="skills-subtitle">Technical Skills</h4>
+        <h4 class="skills-subtitle" data-i18n="cv.skills.technical">Technical Skills</h4>
         
-        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px; margin-top:0;">Languages</h5>
+        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px; margin-top:0;" data-i18n="cv.skills.langHeading">Languages</h5>
         <div class="tech-tags">
             <span class="tag">Java</span>
             <span class="tag">Kotlin</span>
@@ -180,14 +203,14 @@
             <span class="tag">Rust</span>
         </div>
         
-        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px;">Frameworks</h5>
+        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px;" data-i18n="cv.skills.fwHeading">Frameworks</h5>
         <div class="tech-tags">
             <span class="tag">Express</span>
             <span class="tag">Axum / Diesel</span>
             <span class="tag">Svelte</span>
         </div>
         
-        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px;">Other</h5>
+        <h5 class="skills-subtitle" style="font-weight:600; font-size:0.9rem; color:#495057; margin-bottom:6px;" data-i18n="cv.skills.otherHeading">Other</h5>
         <div class="tech-tags">
             <span class="tag">PostgreSQL</span>
             <span class="tag">MongoDB</span>
@@ -195,108 +218,190 @@
             <span class="tag">Git</span>
         </div>
         
-        <!-- HISTORIAL LABORAL -->
+        <!-- WORK HISTORY -->
         <div class="section-title-wrapper">
-            <h3>Work History</h3>
+            <h3 data-i18n="cv.work.title">Work History</h3>
         </div>
         
         <div class="timeline-item">
-            <div class="timeline-date">2026-03 - Current</div>
+            <div class="timeline-date" data-i18n="cv.work.1.date">2026-03 - Current</div>
             <div class="timeline-body">
-                <div class="job-title">IT Support and Management</div>
-                <div class="institution">AWS Student Builder Group Austral, Buenos Aires, Argentina</div>
+                <div class="job-title" data-i18n="cv.work.1.job">IT Support and Management</div>
+                <div class="institution" data-i18n="cv.work.1.institution">AWS Student Builder Group Austral, Buenos Aires, Argentina</div>
                 <ul>
-                    <li>Worked independently and collaboratively in a team environment.</li>
-                    <li>Adquired strong organizational and time management skills while managing multiple projects.</li>
-                    <li>Proven ability to learn quickly and adapt to new situations.</li>
+                    <li data-i18n="cv.work.1.li1">Worked independently and collaboratively in a team environment.</li>
+                    <li data-i18n="cv.work.1.li2">Acquired strong organizational and time management skills while managing multiple projects.</li>
+                    <li data-i18n="cv.work.1.li3">Proven ability to learn quickly and adapt to new situations.</li>
                 </ul>
             </div>
         </div>
         
         <div class="timeline-item">
-            <div class="timeline-date">2025-08 - Current</div>
+            <div class="timeline-date" data-i18n="cv.work.2.date">2025-08 - Current</div>
             <div class="timeline-body">
-                <div class="job-title">Electronics System Developer</div>
-                <div class="institution">Austral Aerospace Team, Buenos Aires, Argentina</div>
+                <div class="job-title" data-i18n="cv.work.2.job">Electronics System Developer</div>
+                <div class="institution" data-i18n="cv.work.2.institution">Austral Aerospace Team, Buenos Aires, Argentina</div>
                 <ul>
-                    <li>Collaborated with different teams to gather requirements and define project scope.</li>
-                    <li>Developed software for data acquisition and real-time processing in a rocket prototype.</li>
+                    <li data-i18n="cv.work.2.li1">Collaborated with different teams to gather requirements and define project scope.</li>
+                    <li data-i18n="cv.work.2.li2">Developed software for data acquisition and real-time processing in a rocket prototype.</li>
                 </ul>
             </div>
         </div>
         
-        <!-- EDUCACIÓN -->
+        <!-- EDUCATION -->
         <div class="section-title-wrapper">
-            <h3>Education</h3>
+            <h3 data-i18n="cv.edu.title">Education</h3>
         </div>
         
         <div class="timeline-item">
-            <div class="timeline-date">Expected in 2028-12</div>
+            <div class="timeline-date" data-i18n="cv.edu.1.date">Expected Dec 2028</div>
             <div class="timeline-body">
-                <div class="degree-title">Software Engineering</div>
-                <div class="institution">Universidad Austral - Pilar, Buenos Aires</div>
+                <div class="degree-title" data-i18n="cv.edu.1.degree">Software Engineering</div>
+                <div class="institution" data-i18n="cv.edu.1.institution">Universidad Austral - Pilar, Buenos Aires</div>
                 <ul>
-                    <li>AWS Student Builder Group Core Team</li>
-                    <li>Austral AeroSpace Team</li>
+                    <li data-i18n="cv.edu.1.li1">AWS Student Builder Group Core Team</li>
+                    <li data-i18n="cv.edu.1.li2">Austral AeroSpace Team</li>
                 </ul>
             </div>
         </div>
         
         <div class="timeline-item">
-            <div class="timeline-date">2023-11</div>
+            <div class="timeline-date" data-i18n="cv.edu.2.date">2023-11</div>
             <div class="timeline-body">
-                <div class="degree-title">High School Diploma</div>
-                <div class="institution">Colegio Santa María - Pilar, Buenos Aires</div>
+                <div class="degree-title" data-i18n="cv.edu.2.degree">High School Diploma</div>
+                <div class="institution" data-i18n="cv.edu.2.institution">Colegio Santa María - Pilar, Buenos Aires</div>
                 <ul>
-                    <li>Appointed School Captain (2023), representing the school values and organizing school-wide events.</li>
-                    <li>Competed in the National Mathematics Olympiad, ranking among the top student nationwide.</li>
-                    <li>Achieved an 'A' grade in A-Level Mathematics, demonstrating advanced proficiency in calculus, statistics and algebra.</li>
+                    <li data-i18n="cv.edu.2.li1">Appointed School Captain (2023), representing the school values and organizing school-wide events.</li>
+                    <li data-i18n="cv.edu.2.li2">Competed in the National Mathematics Olympiad, ranking among the top student nationwide.</li>
+                    <li data-i18n="cv.edu.2.li3">Achieved an 'A' grade in A-Level Mathematics, demonstrating advanced proficiency in calculus, statistics and algebra.</li>
                 </ul>
             </div>
         </div>
         
-    <!-- PROYECTOS -->
+    <!-- PROJECTS -->
     <div class="section-title-wrapper">
-        <h3>Projects</h3>
+        <h3 data-i18n="cv.projects.title">Projects</h3>
     </div>
     
     <div class="timeline-item">
-        <div class="timeline-date">2025-12 - Current</div>
+        <div class="timeline-date" data-i18n="cv.projects.1.date">2025-12 - Current</div>
         <div class="timeline-body">
             <div class="job-title">Lemipay</div>
             <div class="institution">Rust, Web3, Typescript, Axum, Diesel</div>
             <ul>
-                <li>An expense-sharing and group-treasury app for friends to pool funds and invest, featuring Web3 and blockchain integration</li>
-                <li>github.com/LemiPay</li>
+                <li data-i18n="cv.projects.1.desc">An expense-sharing and group-treasury app for friends to pool funds and invest, featuring Web3 and blockchain integration</li>
+                <li data-i18n="cv.projects.1.link">github.com/LemiPay</li>
             </ul>
         </div>
     </div>
 
     <div class="timeline-item">
-        <div class="timeline-date">2025-09 - 2025-11</div>
+        <div class="timeline-date" data-i18n="cv.projects.2.date">2025-09 - 2025-11</div>
         <div class="timeline-body">
             <div class="job-title">MovieWeb</div>
             <div class="institution">Node.js, Express, Postgres SQL, React, MongoDB</div>
             <ul>
-                <li>MovieWeb is a full-stack web application built with Node.js that implements a hybrid database system, utilizing PostgreSQL for the relational management of movies, cast, and users, and MongoDB to flexibly store the real-time user activity feed</li>
-                <li>github.com/lulibetelu/MovieWebProject</li>
+                <li data-i18n="cv.projects.2.desc">MovieWeb is a full-stack web application built with Node.js that implements a hybrid database system, utilizing PostgreSQL for the relational management of movies, cast, and users, and MongoDB to flexibly store the real-time user activity feed</li>
+                <li data-i18n="cv.projects.2.link">github.com/lulibetelu/MovieWebProject</li>
             </ul>
         </div>
     </div>
     
     <!-- CONTACT -->
     <div class="section-title-wrapper">
-        <h3>Contact</h3>
+        <h3 data-i18n="cv.contact.title">Contact</h3>
     </div>
     <div class="contact-details">
-        <p><strong>Phone</strong> +541170087467</p>
-        <p><strong>E-mail</strong> facugarciar@gmail.com</p>
-        <p><strong>GitHub</strong> <a href="https://github.com/Facugarciar0805">github.com/Facugarciar0805</a></p>
-        <p><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/facundo-garcia-rosselli/">linkedin.com/in/facundo-garcia-rosselli</a></p>
+        <p><strong data-i18n="cv.contact.phone">Phone</strong> +541170087467</p>
+        <p><strong data-i18n="cv.contact.email">E-mail</strong> facugarciar@gmail.com</p>
+        <p><strong data-i18n="cv.contact.github">GitHub</strong> <a href="https://github.com/Facugarciar0805">github.com/Facugarciar0805</a></p>
+        <p><strong data-i18n="cv.contact.linkedin">LinkedIn</strong> <a href="https://www.linkedin.com/in/facundo-garcia-rosselli/">linkedin.com/in/facundo-garcia-rosselli</a></p>
     </div>
     
     </div>
 </div>
 
+<script>
+const translations = {
+  es: {
+    'cv.subtitle': 'Estudiante de Ingeniería en Software',
+    'cv.summary': 'Apasionado por construir soluciones de software impactantes y escalables. Siempre con ganas de aprender, crecer y enfrentar nuevos desafíos en ingeniería de software, blockchain e integración de IA.',
+    'cv.skills.title': 'Habilidades',
+    'cv.skills.soft': 'Habilidades Blandas',
+    'cv.skills.soft.1': 'Resolución de problemas',
+    'cv.skills.soft.2': 'Trabajo en equipo y colaboración',
+    'cv.skills.soft.3': 'Organización y gestión del tiempo',
+    'cv.skills.soft.4': 'Calma bajo presión',
+    'cv.skills.technical': 'Habilidades Técnicas',
+    'cv.skills.langHeading': 'Lenguajes',
+    'cv.skills.fwHeading': 'Frameworks',
+    'cv.skills.otherHeading': 'Otros',
+    'cv.work.title': 'Experiencia Laboral',
+    'cv.work.1.date': '2026-03 - Actualidad',
+    'cv.work.1.job': 'Soporte y Gestión de TI',
+    'cv.work.1.institution': 'AWS Student Builder Group Austral, Buenos Aires, Argentina',
+    'cv.work.1.li1': 'Trabajé de forma independiente y colaborativa en un entorno de equipo.',
+    'cv.work.1.li2': 'Adquirí sólidas habilidades de organización y gestión del tiempo manejando múltiples proyectos.',
+    'cv.work.1.li3': 'Capacidad comprobada para aprender rápidamente y adaptarme a nuevas situaciones.',
+    'cv.work.2.date': '2025-08 - Actualidad',
+    'cv.work.2.job': 'Desarrollador de Sistemas Electrónicos',
+    'cv.work.2.institution': 'Austral Aerospace Team, Buenos Aires, Argentina',
+    'cv.work.2.li1': 'Colaboré con diferentes equipos para recopilar requisitos y definir el alcance del proyecto.',
+    'cv.work.2.li2': 'Desarrollé software para adquisición de datos y procesamiento en tiempo real en un prototipo de cohete.',
+    'cv.edu.title': 'Educación',
+    'cv.edu.1.date': 'Finalización estimada: Dic 2028',
+    'cv.edu.1.degree': 'Ingeniería en Software',
+    'cv.edu.1.institution': 'Universidad Austral - Pilar, Buenos Aires',
+    'cv.edu.1.li1': 'AWS Student Builder Group Core Team',
+    'cv.edu.1.li2': 'Austral AeroSpace Team',
+    'cv.edu.2.date': '2023-11',
+    'cv.edu.2.degree': 'Bachiller',
+    'cv.edu.2.institution': 'Colegio Santa María - Pilar, Buenos Aires',
+    'cv.edu.2.li1': 'Designado Capitán Escolar (2023), representando los valores de la escuela y organizando eventos.',
+    'cv.edu.2.li2': 'Participé en la Olimpiada Nacional de Matemática, clasificando entre los mejores estudiantes del país.',
+    'cv.edu.2.li3': 'Obtuve una calificación "A" en Matemáticas A-Level, demostrando competencia avanzada en cálculo, estadística y álgebra.',
+    'cv.projects.title': 'Proyectos',
+    'cv.projects.1.date': '2025-12 - Actualidad',
+    'cv.projects.1.desc': 'Aplicación de gastos compartidos y tesorería grupal para que amigos junten fondos e inviertan, con integración Web3 y blockchain.',
+    'cv.projects.1.link': 'github.com/LemiPay',
+    'cv.projects.2.date': '2025-09 - 2025-11',
+    'cv.projects.2.desc': 'MovieWeb es una aplicación web full-stack construida con Node.js que implementa un sistema de base de datos híbrido, utilizando PostgreSQL para la gestión relacional de películas, reparto y usuarios, y MongoDB para almacenar el feed de actividad en tiempo real.',
+    'cv.projects.2.link': 'github.com/lulibetelu/MovieWebProject',
+    'cv.contact.title': 'Contacto',
+    'cv.contact.phone': 'Teléfono',
+    'cv.contact.email': 'Correo',
+    'cv.contact.github': 'GitHub',
+    'cv.contact.linkedin': 'LinkedIn',
+  }
+};
+
+const DEFAULT_LANG = 'en';
+let currentLang = localStorage.getItem('lang') || DEFAULT_LANG;
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (lang === 'en') {
+      el.textContent = el.getAttribute('data-i18n-en') || el.textContent;
+    } else {
+      if (!el.hasAttribute('data-i18n-en')) {
+        el.setAttribute('data-i18n-en', el.textContent);
+      }
+      el.textContent = translations[lang][key] || key;
+    }
+  });
+  document.getElementById('lang-toggle').textContent = lang === 'en' ? 'ES' : 'EN';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('lang-toggle').addEventListener('click', e => {
+    e.preventDefault();
+    setLang(currentLang === 'en' ? 'es' : 'en');
+  });
+  setLang(currentLang);
+});
+</script>
 </body>
 </html>
