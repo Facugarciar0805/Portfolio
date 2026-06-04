@@ -102,6 +102,9 @@
     color: var(--text) !important;
     border-color: var(--border-h);
   }
+  @media print {
+    #lang-toggle { display: none !important; }
+  }
 
   /* ── LAYOUT ── */
   .container {
@@ -590,6 +593,11 @@
           contribute to challenging projects while continuing to develop
           my technical and professional skills.
         </p>
+        <p data-i18n="about.p5">
+          Math olympiad teacher at Colegio Santa María, where I teach
+          5th and 6th graders problem-solving strategies and mathematical
+          thinking.
+        </p>
         <div class="skills-section">
           <div class="skills-heading" data-i18n="skills.languages">Languages</div>
           <div class="skills-grid">
@@ -766,6 +774,7 @@ const translations = {
     'about.p2': 'Miembro activo del AWS Student Builder Group (Core Team) en el cual nos capacitamos, aprendemos y luego enseñamos acerca de los servicios de AWS a otros estudiantes.',
     'about.p3': 'Miembro activo del Austral Aerospace Team, donde desarrollo software para adquisición de datos y procesamiento en tiempo real en un prototipo de cohete.',
     'about.p4': 'Me destaco por mi capacidad de resolver problemas, trabajar en equipo y mantener la calma bajo presión. Busco oportunidades donde pueda contribuir a proyectos desafiantes mientras sigo desarrollando mis habilidades técnicas y profesionales.',
+    'about.p5': 'Profesor de olimpiadas de matemática en el Colegio Santa María, donde enseño a chicos de 5to y 6to grado estrategias de resolución de problemas y pensamiento matemático.',
     'skills.languages': 'Lenguajes',
     'skills.frameworks': 'Frameworks',
     'skills.tools': 'Otras herramientas',
@@ -799,7 +808,7 @@ function setLang(lang) {
       el.textContent = translations[lang][key] || key;
     }
   });
-  document.getElementById('lang-toggle').textContent = lang === 'en' ? 'ES' : 'EN';
+  document.getElementById('lang-toggle').textContent = lang === 'en' ? 'EN' : 'ES';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
