@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - Facundo García Rosselli</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        color: #1a1a1a;
+        line-height: 1.45;
+        background-color: #f4f4f4;
+        padding: 40px 20px;
+    }
+    .cv-container {
+        max-width: 850px;
+        background: #ffffff;
+        margin: 0 auto;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        padding: 45px 55px;
+    }
+    .header { text-align: center; margin-bottom: 22px; }
+    .header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .header .location {
+        font-size: 0.95rem;
+        margin-top: 6px;
+    }
+    .header .contact-line {
+        font-size: 0.9rem;
+        margin-top: 4px;
+    }
+    .header .contact-line a {
+        color: #1a1a1a;
+        text-decoration: none;
+    }
+    .header .contact-line a:hover { text-decoration: underline; }
+    h3.section-title {
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1.5px solid #1a1a1a;
+        padding-bottom: 4px;
+        margin-top: 22px;
+        margin-bottom: 10px;
+    }
+    .summary {
+        font-size: 0.95rem;
+        text-align: justify;
+    }
+    .entry { margin-bottom: 14px; }
+    .entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+    }
+    .entry-title { font-size: 1rem; font-weight: 700; }
+    .entry-place { font-size: 0.9rem; font-style: italic; }
+    .entry-subheader {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
+    }
+    .entry-org { font-size: 0.9rem; font-style: italic; }
+    .entry-date { font-size: 0.9rem; font-style: italic; }
+    ul.bullets { list-style-type: disc; padding-left: 20px; margin-top: 2px; }
+    ul.bullets li {
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        text-align: justify;
+    }
+    .skills-block { margin-bottom: 8px; }
+    .skills-block .skills-label { font-weight: 700; font-size: 0.92rem; }
+    .skills-block .skills-list { font-size: 0.92rem; }
+    .link-line { font-size: 0.88rem; }
+    .footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-top: 40px;
+        border-top: 1px solid #dee2e6;
+        padding-top: 10px;
+    }
+    .lang-toggle {
+        position: fixed;
+        top: 16px;
+        right: 24px;
+        z-index: 100;
+        font-size: 12px;
+        font-weight: 500;
+        color: #6c757d;
+        background: #fff;
+        border: 1px solid #dee2e6;
+        padding: 6px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        transition: border-color 0.2s, color 0.2s;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .lang-toggle:hover { border-color: #212529; color: #212529; }
+    @media print {
+        .lang-toggle { display: none !important; }
+        body { background: #fff; padding: 0; }
+        .cv-container { box-shadow: none; padding: 20px 10px; }
+    }
+</style>
+</head>
+<body>
+
+<a href="#" id="lang-toggle" class="lang-toggle">ES</a>
+
+<div class="cv-container">
+
+    <div class="header">
+        <h1>Facundo García Rosselli</h1>
+        <div class="location" data-i18n="cv.location">Buenos Aires, Argentina</div>
+        <div class="contact-line">
+            <a href="https://facugarciarosselli.tech/">Portfolio</a> |
+            <a href="https://www.linkedin.com/in/facundo-garcia-rosselli/">LinkedIn</a> |
+            <a href="https://github.com/Facugarciar0805">GitHub</a> |
+            facugarciar@gmail.com | +54 9 11 7008 7467
+        </div>
+    </div>
+
+    <h3 class="section-title" data-i18n="cv.about.title">About Me</h3>
+    <p class="summary" data-i18n="cv.summary">
+        Passionate about building impactful and scalable software solutions. Always eager to learn, grow, and tackle new challenges in software engineering, blockchain and AI integration.
+    </p>
+
+    <h3 class="section-title" data-i18n="cv.work.title">Experience</h3>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title" data-i18n="cv.work.1.job">Math Olympiad Teacher</div>
+            <div class="entry-place" data-i18n="cv.work.1.date">2026-03 - Current</div>
+        </div>
+        <div class="entry-subheader">
+            <div class="entry-org" data-i18n="cv.work.1.institution">Colegio Santa María - Pilar, Buenos Aires</div>
+        </div>
+        <ul class="bullets">
+            <li data-i18n="cv.work.1.li1">Manage groups of students with varying skill levels, adapting teaching pace and communication style to each — a skill directly transferable to explaining technical concepts to non-technical stakeholders and cross-functional teams.</li>
+            <li data-i18n="cv.work.1.li2">Break down complex mathematical problems into simple, structured explanations, strengthening the ability to communicate technical logic clearly — a core skill for documentation, code reviews, and mentoring.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title" data-i18n="cv.extra.1.job">Electronics System Developer</div>
+            <div class="entry-place" data-i18n="cv.extra.1.date">2025-08 - Current</div>
+        </div>
+        <div class="entry-subheader">
+            <div class="entry-org" data-i18n="cv.extra.1.institution">Austral Aerospace Team, Buenos Aires, Argentina</div>
+        </div>
+        <ul class="bullets">
+            <li data-i18n="cv.extra.1.li1">Designed a dual-microcontroller (ESP32) firmware architecture in C/C++: one unit handling sensor readings and parachute deployment logic, the other handling data logging (SD) and real-time telemetry via radio.</li>
+            <li data-i18n="cv.extra.1.li2">Competed in the DACE competition (ACEMA Argentina) with a rocket that reached ~450m altitude.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title" data-i18n="cv.extra.2.job">IT Support and Management</div>
+            <div class="entry-place" data-i18n="cv.extra.2.date">2026-03 - Current</div>
+        </div>
+        <div class="entry-subheader">
+            <div class="entry-org" data-i18n="cv.extra.2.institution">AWS Student Builder Group Austral, Buenos Aires, Argentina</div>
+        </div>
+        <ul class="bullets">
+            <li data-i18n="cv.extra.2.li1">Co-organized 3 technical events for the university community: an introductory session on core AWS services for ~60 attendees, followed by a hands-on "AWS 101" workshop for ~30 students.</li>
+        </ul>
+    </div>
+
+    <h3 class="section-title" data-i18n="cv.skills.title">Skills</h3>
+
+    <div class="skills-block">
+        <span class="skills-label" data-i18n="cv.skills.soft">Soft Skills:</span>
+        <span class="skills-list" data-i18n="cv.skills.soft.list">Problem-solving, Teamwork and collaboration, Organization and time management, Calm under pressure</span>
+    </div>
+    <div class="skills-block">
+        <span class="skills-label" data-i18n="cv.skills.langHeading">Languages:</span>
+        <span class="skills-list">Java, Kotlin, Python, TypeScript, Rust</span>
+    </div>
+    <div class="skills-block">
+        <span class="skills-label" data-i18n="cv.skills.fwHeading">Frameworks:</span>
+        <span class="skills-list">Express, Axum / Diesel, Svelte</span>
+    </div>
+    <div class="skills-block">
+        <span class="skills-label" data-i18n="cv.skills.otherHeading">Other:</span>
+        <span class="skills-list">PostgreSQL, MongoDB, AWS (EC2, VPC, Auto Scaling, S3, IAM), Git</span>
+    </div>
+
+    <h3 class="section-title" data-i18n="cv.edu.title">Education</h3>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title" data-i18n="cv.edu.1.degree">Software Engineering</div>
+            <div class="entry-place" data-i18n="cv.edu.1.date">Expected Dec 2028</div>
+        </div>
+        <div class="entry-subheader">
+            <div class="entry-org" data-i18n="cv.edu.1.institution">Universidad Austral - Pilar, Buenos Aires</div>
+        </div>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title" data-i18n="cv.edu.2.degree">High School Diploma</div>
+            <div class="entry-place" data-i18n="cv.edu.2.date">2023-11</div>
+        </div>
+        <div class="entry-subheader">
+            <div class="entry-org" data-i18n="cv.edu.2.institution">Colegio Santa María - Pilar, Buenos Aires</div>
+        </div>
+        <ul class="bullets">
+            <li data-i18n="cv.edu.2.li1">School Captain (2023); ranked among top students nationwide in the National Mathematics Olympiad; achieved an 'A' in A-Level Mathematics.</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <span>Last updated: 2026-08-02</span>
+        <span>Facundo García Rosselli</span>
+        <span>Page 1 / 1</span>
+    </div>
+
+</div>
+
+<script>
+const translations = {
+  es: {
+    'cv.location': 'Buenos Aires, Argentina',
+    'cv.about.title': 'Sobre Mí',
+    'cv.summary': 'Apasionado por construir soluciones de software impactantes y escalables. Siempre con ganas de aprender, crecer y enfrentar nuevos desafíos en software, blockchain e integración de IA.',
+    'cv.work.title': 'Experiencia',
+    'cv.work.1.date': '2026-03 - Actualidad',
+    'cv.work.1.job': 'Profesor de Olimpiadas de Matemática',
+    'cv.work.1.institution': 'Colegio Santa María - Pilar, Buenos Aires',
+    'cv.work.1.li1': 'Gestiono grupos de alumnos con distintos niveles, adaptando el ritmo y la forma de comunicar — una habilidad directamente transferible a explicar conceptos técnicos a stakeholders no técnicos y equipos multidisciplinarios.',
+    'cv.work.1.li2': 'Traduzco problemas matemáticos complejos en explicaciones simples y estructuradas, reforzando la capacidad de comunicar lógica técnica con claridad — clave para documentación, code reviews y mentoring.',
+    'cv.extra.title': 'Actividades Extracurriculares y Liderazgo',
+    'cv.extra.1.date': '2025-08 - Actualidad',
+    'cv.extra.1.job': 'Desarrollador de Sistemas Electrónicos',
+    'cv.extra.1.institution': 'Austral Aerospace Team, Buenos Aires, Argentina',
+    'cv.extra.1.li1': 'Diseñé una arquitectura de firmware dual (2 ESP32) en C/C++: una unidad encargada de leer sensores y decidir la activación de paracaídas, y otra encargada de guardar datos en SD y transmitir telemetría en tiempo real por radio.',
+    'cv.extra.1.li2': 'Competí en la competencia DACE (ACEMA Argentina) con un cohete que alcanzó ~450m de altura.',
+    'cv.extra.2.date': '2026-03 - Actualidad',
+    'cv.extra.2.job': 'Soporte y Gestión de TI',
+    'cv.extra.2.institution': 'AWS Student Builder Group Austral, Buenos Aires, Argentina',
+    'cv.extra.2.li1': 'Co-organicé 3 eventos técnicos para la comunidad universitaria: una charla introductoria sobre servicios core de AWS para ~60 asistentes, seguida de un workshop práctico "AWS 101" para ~30 estudiantes.',
+    'cv.skills.title': 'Habilidades',
+    'cv.skills.soft': 'Habilidades Blandas:',
+    'cv.skills.soft.list': 'Resolución de problemas, Trabajo en equipo y colaboración, Organización y gestión del tiempo, Calma bajo presión',
+    'cv.skills.langHeading': 'Lenguajes:',
+    'cv.skills.fwHeading': 'Frameworks:',
+    'cv.skills.otherHeading': 'Otros:',
+    'cv.edu.title': 'Educación',
+    'cv.edu.1.date': 'Finalización estimada: Dic 2028',
+    'cv.edu.1.degree': 'Ingeniería en Software',
+    'cv.edu.1.institution': 'Universidad Austral - Pilar, Buenos Aires',
+    'cv.edu.2.date': '2023-11',
+    'cv.edu.2.degree': 'Bachiller',
+    'cv.edu.2.institution': 'Colegio Santa María - Pilar, Buenos Aires',
+    'cv.edu.2.li1': 'Capitán Escolar (2023); clasificado entre los mejores estudiantes del país en la Olimpiada Nacional de Matemática; obtuve una calificación "A" en Matemáticas A-Level.',
+  }
+};
+
+const DEFAULT_LANG = 'en';
+let currentLang = DEFAULT_LANG;
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (lang === 'en') {
+      el.textContent = el.getAttribute('data-i18n-en') || el.textContent;
+    } else {
+      if (!el.hasAttribute('data-i18n-en')) {
+        el.setAttribute('data-i18n-en', el.textContent);
+      }
+      el.textContent = translations[lang][key] || key;
+    }
+  });
+  document.getElementById('lang-toggle').textContent = lang === 'en' ? 'EN' : 'ES';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('lang-toggle').addEventListener('click', e => {
+    e.preventDefault();
+    setLang(currentLang === 'en' ? 'es' : 'en');
+  });
+  setLang(currentLang);
+});
+</script>
+</body>
+</html>
