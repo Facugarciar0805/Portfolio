@@ -82,15 +82,6 @@
     .skills-block .skills-label { font-weight: 700; font-size: 0.92rem; }
     .skills-block .skills-list { font-size: 0.92rem; }
     .link-line { font-size: 0.88rem; }
-    .footer {
-        display: flex;
-        justify-content: space-between;
-        font-size: 0.75rem;
-        color: #6c757d;
-        margin-top: 40px;
-        border-top: 1px solid #dee2e6;
-        padding-top: 10px;
-    }
     .lang-toggle {
         position: fixed;
         top: 16px;
@@ -110,10 +101,19 @@
         box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
     .lang-toggle:hover { border-color: #212529; color: #212529; }
+    @page { size: A4; margin: 0; }
     @media print {
         .lang-toggle { display: none !important; }
         body { background: #fff; padding: 0; }
-        .cv-container { box-shadow: none; padding: 20px 10px; }
+        .cv-container {
+            box-shadow: none;
+            padding: 10mm 14mm;
+            max-width: 100%;
+        }
+        .header { margin-bottom: 12px; }
+        h3.section-title { margin-top: 11px; margin-bottom: 5px; }
+        .entry { margin-bottom: 8px; }
+        .skills-block { margin-bottom: 4px; }
     }
 </style>
 </head>
@@ -139,21 +139,35 @@
         Passionate about building impactful and scalable software solutions. Always eager to learn, grow, and tackle new challenges in software engineering, blockchain and AI integration.
     </p>
 
-    <h3 class="section-title" data-i18n="cv.work.title">Experience</h3>
+    <h3 class="section-title" data-i18n="cv.projects.title">Projects</h3>
 
     <div class="entry">
         <div class="entry-header">
-            <div class="entry-title" data-i18n="cv.work.1.job">Math Olympiad Teacher</div>
-            <div class="entry-place" data-i18n="cv.work.1.date">2026-03 - Current</div>
+            <div class="entry-title" data-i18n="cv.work.lab.job">Full Stack Developer</div>
+            <div class="entry-place" data-i18n="cv.work.lab.date">2026-08 - Current</div>
         </div>
         <div class="entry-subheader">
-            <div class="entry-org" data-i18n="cv.work.1.institution">Colegio Santa María - Pilar, Buenos Aires</div>
+            <div class="entry-org" data-i18n="cv.work.lab.institution">Software Lab II course, Universidad Austral</div>
         </div>
         <ul class="bullets">
-            <li data-i18n="cv.work.1.li1">Manage groups of students with varying skill levels, adapting teaching pace and communication style to each — a skill directly transferable to explaining technical concepts to non-technical stakeholders and cross-functional teams.</li>
-            <li data-i18n="cv.work.1.li2">Break down complex mathematical problems into simple, structured explanations, strengthening the ability to communicate technical logic clearly — a core skill for documentation, code reviews, and mentoring.</li>
+            <li data-i18n="cv.work.lab.li1">Developed a full-stack cloud application with Firebase (Firestore & Cloud Functions) in an agile team led by senior students; integrated agentic coding workflows (MCPs and agent tooling) to accelerate feature delivery.</li>
         </ul>
     </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title" data-i18n="cv.extra.3.job">Microservices Architecture Project</div>
+            <div class="entry-place" data-i18n="cv.extra.3.date">2026-08 - Current</div>
+        </div>
+        <div class="entry-subheader">
+            <div class="entry-org" data-i18n="cv.extra.3.institution">Systems Engineering course, Universidad Austral</div>
+        </div>
+        <ul class="bullets">
+            <li data-i18n="cv.extra.3.li1">Designed and implemented a containerized microservices architecture deployed on Azure; configured CI/CD pipelines, Nginx as reverse proxy and Redis for caching.</li>
+        </ul>
+    </div>
+
+    <h3 class="section-title" data-i18n="cv.work.title">Experience</h3>
 
     <div class="entry">
         <div class="entry-header">
@@ -164,8 +178,7 @@
             <div class="entry-org" data-i18n="cv.extra.1.institution">Austral Aerospace Team, Buenos Aires, Argentina</div>
         </div>
         <ul class="bullets">
-            <li data-i18n="cv.extra.1.li1">Designed a dual-microcontroller (ESP32) firmware architecture in C/C++: one unit handling sensor readings and parachute deployment logic, the other handling data logging (SD) and real-time telemetry via radio.</li>
-            <li data-i18n="cv.extra.1.li2">Competed in the DACE competition (ACEMA Argentina) with a rocket that reached ~450m altitude.</li>
+            <li data-i18n="cv.extra.1.li1">Designed a dual-microcontroller (ESP32) firmware architecture in C/C++ for sensor reading, parachute deployment logic and SD data logging; competed in DACE (ACEMA Argentina) with a rocket that reached ~450m.</li>
         </ul>
     </div>
 
@@ -178,7 +191,7 @@
             <div class="entry-org" data-i18n="cv.extra.2.institution">AWS Student Builder Group Austral, Buenos Aires, Argentina</div>
         </div>
         <ul class="bullets">
-            <li data-i18n="cv.extra.2.li1">Co-organized 3 technical events for the university community: an introductory session on core AWS services for ~60 attendees, followed by a hands-on "AWS 101" workshop for ~30 students.</li>
+            <li data-i18n="cv.extra.2.li1">Co-organized 7 technical events for 60+ students, ranging from introductory AWS sessions and hands-on workshops to autonomous agents with Strands.</li>
         </ul>
     </div>
 
@@ -186,7 +199,7 @@
 
     <div class="skills-block">
         <span class="skills-label" data-i18n="cv.skills.soft">Soft Skills:</span>
-        <span class="skills-list" data-i18n="cv.skills.soft.list">Problem-solving, Teamwork and collaboration, Organization and time management, Calm under pressure</span>
+        <span class="skills-list" data-i18n="cv.skills.soft.list">Problem-solving, Teamwork, Organization and time management, Calm under pressure</span>
     </div>
     <div class="skills-block">
         <span class="skills-label" data-i18n="cv.skills.langHeading">Languages:</span>
@@ -194,11 +207,15 @@
     </div>
     <div class="skills-block">
         <span class="skills-label" data-i18n="cv.skills.fwHeading">Frameworks:</span>
-        <span class="skills-list">Express, Axum / Diesel, Svelte</span>
+        <span class="skills-list">Spring Boot, Express, Axum / Diesel, React, Svelte</span>
     </div>
     <div class="skills-block">
         <span class="skills-label" data-i18n="cv.skills.otherHeading">Other:</span>
-        <span class="skills-list">PostgreSQL, MongoDB, AWS (EC2, VPC, Auto Scaling, S3, IAM), Git</span>
+        <span class="skills-list">PostgreSQL, MongoDB, Git</span>
+    </div>
+    <div class="skills-block">
+        <span class="skills-label" data-i18n="cv.skills.devopsHeading">DevOps & Cloud:</span>
+        <span class="skills-list">Docker, CI/CD, Nginx, Redis, Firebase, Azure, AWS (EC2, VPC, Auto Scaling, S3, IAM)</span>
     </div>
 
     <h3 class="section-title" data-i18n="cv.edu.title">Education</h3>
@@ -221,15 +238,6 @@
         <div class="entry-subheader">
             <div class="entry-org" data-i18n="cv.edu.2.institution">Colegio Santa María - Pilar, Buenos Aires</div>
         </div>
-        <ul class="bullets">
-            <li data-i18n="cv.edu.2.li1">School Captain (2023); ranked among top students nationwide in the National Mathematics Olympiad; achieved an 'A' in A-Level Mathematics.</li>
-        </ul>
-    </div>
-
-    <div class="footer">
-        <span>Last updated: 2026-08-02</span>
-        <span>Facundo García Rosselli</span>
-        <span>Page 1 / 1</span>
     </div>
 
 </div>
@@ -240,28 +248,32 @@ const translations = {
     'cv.location': 'Buenos Aires, Argentina',
     'cv.about.title': 'Sobre Mí',
     'cv.summary': 'Apasionado por construir soluciones de software impactantes y escalables. Siempre con ganas de aprender, crecer y enfrentar nuevos desafíos en software, blockchain e integración de IA.',
+    'cv.projects.title': 'Proyectos',
+    'cv.work.lab.date': '2026-08 - Actualidad',
+    'cv.work.lab.job': 'Desarrollador Full Stack',
+    'cv.work.lab.institution': 'Materia Laboratorio de Software II, Universidad Austral',
+    'cv.work.lab.li1': 'Desarrollo full-stack sobre Firebase (Firestore y Cloud Functions) en un equipo ágil coordinado por alumnos de 5to año; integración de flujos de agentic coding (MCPs y herramientas de agentes) para acelerar el desarrollo.',
+    'cv.extra.3.date': '2026-08 - Actualidad',
+    'cv.extra.3.job': 'Proyecto de Arquitectura de Microservicios',
+    'cv.extra.3.institution': 'Materia Ingeniería de Sistemas, Universidad Austral',
+    'cv.extra.3.li1': 'Diseño e implementación de una arquitectura de microservicios con Docker desplegada en Azure; configuración de pipelines de CI/CD, Nginx como reverse proxy y Redis para caché.',
     'cv.work.title': 'Experiencia',
-    'cv.work.1.date': '2026-03 - Actualidad',
-    'cv.work.1.job': 'Profesor de Olimpiadas de Matemática',
-    'cv.work.1.institution': 'Colegio Santa María - Pilar, Buenos Aires',
-    'cv.work.1.li1': 'Gestiono grupos de alumnos con distintos niveles, adaptando el ritmo y la forma de comunicar — una habilidad directamente transferible a explicar conceptos técnicos a stakeholders no técnicos y equipos multidisciplinarios.',
-    'cv.work.1.li2': 'Traduzco problemas matemáticos complejos en explicaciones simples y estructuradas, reforzando la capacidad de comunicar lógica técnica con claridad — clave para documentación, code reviews y mentoring.',
     'cv.extra.title': 'Actividades Extracurriculares y Liderazgo',
     'cv.extra.1.date': '2025-08 - Actualidad',
     'cv.extra.1.job': 'Desarrollador de Sistemas Electrónicos',
     'cv.extra.1.institution': 'Austral Aerospace Team, Buenos Aires, Argentina',
-    'cv.extra.1.li1': 'Diseñé una arquitectura de firmware dual (2 ESP32) en C/C++: una unidad encargada de leer sensores y decidir la activación de paracaídas, y otra encargada de guardar datos en SD y transmitir telemetría en tiempo real por radio.',
-    'cv.extra.1.li2': 'Competí en la competencia DACE (ACEMA Argentina) con un cohete que alcanzó ~450m de altura.',
+    'cv.extra.1.li1': 'Diseñé una arquitectura de firmware dual (2 ESP32) en C/C++ para lectura de sensores, lógica de activación de paracaídas y registro de datos en SD; competí en DACE (ACEMA Argentina) con un cohete que alcanzó ~450m.',
     'cv.extra.2.date': '2026-03 - Actualidad',
     'cv.extra.2.job': 'Soporte y Gestión de TI',
     'cv.extra.2.institution': 'AWS Student Builder Group Austral, Buenos Aires, Argentina',
-    'cv.extra.2.li1': 'Co-organicé 3 eventos técnicos para la comunidad universitaria: una charla introductoria sobre servicios core de AWS para ~60 asistentes, seguida de un workshop práctico "AWS 101" para ~30 estudiantes.',
+    'cv.extra.2.li1': 'Co-organicé 7 eventos técnicos para más de 60 estudiantes, abarcando desde sesiones introductorias y workshops prácticos de AWS hasta agentes autónomos con Strands.',
     'cv.skills.title': 'Habilidades',
     'cv.skills.soft': 'Habilidades Blandas:',
-    'cv.skills.soft.list': 'Resolución de problemas, Trabajo en equipo y colaboración, Organización y gestión del tiempo, Calma bajo presión',
+    'cv.skills.soft.list': 'Resolución de problemas, Trabajo en equipo, Gestión del tiempo, Calma bajo presión',
     'cv.skills.langHeading': 'Lenguajes:',
     'cv.skills.fwHeading': 'Frameworks:',
     'cv.skills.otherHeading': 'Otros:',
+    'cv.skills.devopsHeading': 'DevOps y Cloud:',
     'cv.edu.title': 'Educación',
     'cv.edu.1.date': 'Finalización estimada: Dic 2028',
     'cv.edu.1.degree': 'Ingeniería en Software',
@@ -269,7 +281,6 @@ const translations = {
     'cv.edu.2.date': '2023-11',
     'cv.edu.2.degree': 'Bachiller',
     'cv.edu.2.institution': 'Colegio Santa María - Pilar, Buenos Aires',
-    'cv.edu.2.li1': 'Capitán Escolar (2023); clasificado entre los mejores estudiantes del país en la Olimpiada Nacional de Matemática; obtuve una calificación "A" en Matemáticas A-Level.',
   }
 };
 
