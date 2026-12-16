@@ -139,23 +139,40 @@
     @page { size: A4; margin: 0; }
     @media print {
         .lang-toggle { display: none !important; }
-        body { background: #fff; padding: 0; }
+        body {
+            background: #fff;
+            padding: 0;
+            line-height: 1.32;
+        }
         .cv-container {
             box-shadow: none;
-            padding: 10mm 15mm;
+            padding: 8mm 13mm;
             max-width: 100%;
         }
+        .header { margin-bottom: 6px; }
+        .header h1 { font-size: 1.75rem; margin-bottom: 3px; }
         hr.divider {
-            margin: 7px 0 8px 0;
+            margin: 5px 0 6px 0;
         }
         .section-title {
-            margin-bottom: 6px;
+            margin-bottom: 4px;
+        }
+        .profile-text {
+            line-height: 1.35;
         }
         .cv-row {
-            margin-bottom: 7px;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+        .row-left {
+            flex: 0 0 132px;
         }
         ul.bullets li {
+            line-height: 1.32;
             margin-bottom: 2px;
+        }
+        .skills-text {
+            line-height: 1.32;
         }
     }
 </style>
@@ -172,7 +189,9 @@
         <div class="contact-line">
             <span data-i18n="cv.location">Buenos Aires, Argentina</span> &bull; 
             <span>+54 9 11 7008 7467</span> &bull; 
-            <a href="mailto:facugarciar@gmail.com">facugarciar@gmail.com</a>
+            <a href="mailto:facugarciar@gmail.com">facugarciar@gmail.com</a> &bull; 
+            <a href="https://www.linkedin.com/in/facundo-garcia-rosselli/" target="_blank" rel="noopener">LinkedIn</a> &bull; 
+            <a href="https://github.com/Facugarciar0805" target="_blank" rel="noopener">GitHub</a>
         </div>
     </div>
 
@@ -182,7 +201,7 @@
     <div class="section">
         <div class="section-title" data-i18n="cv.profile.title">PROFILE</div>
         <p class="profile-text" data-i18n="cv.profile.text">
-            Passionate about building impactful and scalable software solutions. Always eager to learn, grow, and tackle new challenges in software engineering, blockchain and AI integration.
+            Software Engineering student focused on scalable backend systems and cloud infrastructure. Eager to learn, build, and tackle new challenges in cloud architecture, distributed systems, and AI integration.
         </p>
     </div>
 
@@ -204,12 +223,19 @@
                 </ul>
             </div>
         </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Certifications -->
+    <div class="section">
+        <div class="section-title" data-i18n="cv.cert.title">CERTIFICATIONS</div>
 
         <div class="cv-row">
-            <div class="row-left" data-i18n="cv.edu.2.date">Nov 2023</div>
+            <div class="row-left" data-i18n="cv.cert.1.date">Dec 2026</div>
             <div class="row-right">
                 <div class="item-title">
-                    <span data-i18n="cv.edu.2.degree">High School Diploma</span>, <span data-i18n="cv.edu.2.inst">Colegio Santa María</span> &middot; <span data-i18n="cv.edu.2.loc">Pilar, Buenos Aires</span>
+                    <span data-i18n="cv.cert.1.name">AWS Certified Cloud Practitioner (CLF-C02)</span> &middot; <span data-i18n="cv.cert.1.org">Amazon Web Services</span>
                 </div>
             </div>
         </div>
@@ -225,7 +251,7 @@
             <div class="row-left" data-i18n="cv.work.2.date">Mar 2026 &ndash; Present</div>
             <div class="row-right">
                 <div class="item-title">
-                    <span data-i18n="cv.work.2.role">IT Support and Management</span>, <span data-i18n="cv.work.2.org">AWS Student Builder Group Austral</span> &middot; <span data-i18n="cv.work.2.loc">Buenos Aires, Argentina</span>
+                    <span data-i18n="cv.work.2.role">Core Team &amp; Event Organizer</span>, <span data-i18n="cv.work.2.org">AWS Student Builder Group Austral</span> &middot; <span data-i18n="cv.work.2.loc">Buenos Aires, Argentina</span>
                 </div>
                 <ul class="bullets">
                     <li data-i18n="cv.work.2.li1">Co-organized 7 technical events for 60+ students, ranging from introductory AWS sessions and hands-on workshops to autonomous agents with Strands.</li>
@@ -257,7 +283,7 @@
         <div class="cv-row">
             <div class="row-left" data-i18n="cv.proj.1.date">Aug 2026 &ndash; Present</div>
             <div class="row-right">
-                <div class="item-title" data-i18n="cv.proj.1.title">Full Stack Developer</div>
+                <div class="item-title" data-i18n="cv.proj.1.title">Cloud Full-Stack Application</div>
                 <ul class="bullets">
                     <li data-i18n="cv.proj.1.li1">Developed a full-stack cloud application with Firebase (Firestore & Cloud Functions) in an agile team led by senior students; integrated agentic coding workflows (MCPs and agent tooling) to accelerate feature delivery.</li>
                 </ul>
@@ -282,16 +308,9 @@
         <div class="section-title" data-i18n="cv.skills.title">SKILLS</div>
 
         <div class="cv-row">
-            <div class="row-left" data-i18n="cv.skills.soft.label">Soft Skills</div>
-            <div class="row-right skills-text" data-i18n="cv.skills.soft.val">
-                Problem-solving &bull; Teamwork &bull; Organization and Time Management &bull; Calm Under Pressure
-            </div>
-        </div>
-
-        <div class="cv-row">
             <div class="row-left" data-i18n="cv.skills.lang.label">Languages</div>
             <div class="row-right skills-text" data-i18n="cv.skills.lang.val">
-                Java &bull; Kotlin &bull; Python &bull; TypeScript &bull; Rust
+                Java &bull; Kotlin &bull; Python &bull; TypeScript &bull; Rust &bull; C/C++
             </div>
         </div>
 
@@ -299,6 +318,13 @@
             <div class="row-left" data-i18n="cv.skills.fw.label">Frameworks</div>
             <div class="row-right skills-text" data-i18n="cv.skills.fw.val">
                 Spring Boot &bull; Express &bull; Axum / Diesel &bull; React &bull; Svelte
+            </div>
+        </div>
+
+        <div class="cv-row">
+            <div class="row-left" data-i18n="cv.skills.tools.label">Cloud &amp; Tools</div>
+            <div class="row-right skills-text" data-i18n="cv.skills.tools.val">
+                AWS &bull; Azure &bull; Firebase &bull; Docker &bull; PostgreSQL &bull; MongoDB &bull; Redis &bull; Nginx &bull; CI/CD &bull; Git
             </div>
         </div>
     </div>
@@ -310,7 +336,7 @@ const translations = {
   es: {
     'cv.location': 'Buenos Aires, Argentina',
     'cv.profile.title': 'PERFIL',
-    'cv.profile.text': 'Apasionado por construir soluciones de software impactantes y escalables. Siempre con ganas de aprender, crecer y enfrentar nuevos desafíos en software, blockchain e integración de IA.',
+    'cv.profile.text': 'Estudiante de Ingeniería en Software enfocado en sistemas backend escalables e infraestructura cloud. Con ganas de aprender, construir y enfrentar desafíos en arquitectura cloud, sistemas distribuidos e IA.',
     
     'cv.edu.title': 'EDUCACIÓN',
     'cv.edu.1.date': 'Mar 2024 – Actualidad',
@@ -319,10 +345,11 @@ const translations = {
     'cv.edu.1.loc': 'Pilar, Buenos Aires',
     'cv.edu.1.li1': 'Materias clave: Algoritmos, Diseño de Sistemas, Ingeniería de Sistemas, Laboratorio de Software 2, Sistemas Operativos, Diseño UI/UX, Bases de Datos.',
     'cv.edu.1.li2': 'Graduación estimada: Diciembre 2028.',
-    'cv.edu.2.date': 'Nov 2023',
-    'cv.edu.2.degree': 'Bachiller',
-    'cv.edu.2.inst': 'Colegio Santa María',
-    'cv.edu.2.loc': 'Pilar, Buenos Aires',
+
+    'cv.cert.title': 'CERTIFICACIONES',
+    'cv.cert.1.date': 'Dic 2026',
+    'cv.cert.1.name': 'AWS Certified Cloud Practitioner (CLF-C02)',
+    'cv.cert.1.org': 'Amazon Web Services',
 
     'cv.work.title': 'EXPERIENCIA LABORAL',
     'cv.work.1.date': 'Ago 2025 – Actualidad',
@@ -332,7 +359,7 @@ const translations = {
     'cv.work.1.li1': 'Diseñé una arquitectura de firmware dual (2 ESP32) en C/C++ para lectura de sensores, lógica de activación de paracaídas y registro de datos en SD; competí en DACE (ACEMA Argentina) con un cohete que alcanzó ~450m.',
     'cv.work.1.li2': 'Introduje un algoritmo iterativo de reducción de ruido (filtro de Kalman) para aumentar la precisión de los sensores y mejorar significativamente la confiabilidad en la detección del apogeo.',
     'cv.work.2.date': 'Mar 2026 – Actualidad',
-    'cv.work.2.role': 'Soporte y Gestión de TI',
+    'cv.work.2.role': 'Core Team y Organizador de Eventos',
     'cv.work.2.org': 'AWS Student Builder Group Austral',
     'cv.work.2.loc': 'Buenos Aires, Argentina',
     'cv.work.2.li1': 'Co-organicé 7 eventos técnicos para más de 60 estudiantes, abarcando desde sesiones introductorias y workshops prácticos de AWS hasta agentes autónomos con Strands.',
@@ -340,19 +367,19 @@ const translations = {
 
     'cv.projects.title': 'PROYECTOS',
     'cv.proj.1.date': 'Ago 2026 – Actualidad',
-    'cv.proj.1.title': 'Desarrollador Full Stack',
+    'cv.proj.1.title': 'Aplicación Web Full-Stack en la Nube',
     'cv.proj.1.li1': 'Desarrollo full-stack sobre Firebase (Firestore y Cloud Functions) en un equipo ágil coordinado por alumnos de 5to año; integración de flujos de agentic coding (MCPs y herramientas de agentes) para acelerar el desarrollo.',
     'cv.proj.2.date': 'Ago 2026 – Actualidad',
     'cv.proj.2.title': 'Proyecto de Arquitectura de Microservicios',
     'cv.proj.2.li1': 'Diseño e implementación de una arquitectura de microservicios con Docker desplegada en Azure; configuración de pipelines de CI/CD, Nginx como reverse proxy y Redis para caché.',
 
     'cv.skills.title': 'HABILIDADES',
-    'cv.skills.soft.label': 'Habilidades Blandas',
-    'cv.skills.soft.val': 'Resolución de problemas • Trabajo en equipo • Gestión del tiempo • Calma bajo presión',
     'cv.skills.lang.label': 'Lenguajes',
-    'cv.skills.lang.val': 'Java • Kotlin • Python • TypeScript • Rust',
+    'cv.skills.lang.val': 'Java • Kotlin • Python • TypeScript • Rust • C/C++',
     'cv.skills.fw.label': 'Frameworks',
-    'cv.skills.fw.val': 'Spring Boot • Express • Axum / Diesel • React • Svelte'
+    'cv.skills.fw.val': 'Spring Boot • Express • Axum / Diesel • React • Svelte',
+    'cv.skills.tools.label': 'Cloud y Herramientas',
+    'cv.skills.tools.val': 'AWS • Azure • Firebase • Docker • PostgreSQL • MongoDB • Redis • Nginx • CI/CD • Git'
   }
 };
 
