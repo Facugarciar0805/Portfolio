@@ -311,6 +311,58 @@
     color: var(--text);
   }
 
+  /* ── EXPERIENCE ── */
+  #experience { border-bottom: 1px solid var(--border); }
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding: 2.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-row:first-child { border-top: 1px solid var(--border); }
+  .exp-date {
+    font-size: 12.5px;
+    color: var(--subtle);
+    letter-spacing: 0.03em;
+    padding-top: 4px;
+  }
+  .exp-role {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .exp-org {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0.85rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.75;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--subtle);
+  }
+
   /* ── PROJECTS ── */
   #projects { border-bottom: 1px solid var(--border); }
   .projects-list { display: flex; flex-direction: column; }
@@ -519,8 +571,17 @@
   @media (max-width: 600px) {
     h1 { font-size: 2.4rem; }
     .nav-links { display: none; }
-    .project-row { grid-template-columns: 32px 1fr; }
-    .project-actions { display: none; }
+    .exp-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .project-row { grid-template-columns: 32px 1fr; row-gap: 1rem; }
+    .project-actions {
+      grid-column: 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.25rem;
+      padding-top: 0;
+      min-width: auto;
+    }
     .project-row:hover { margin: 0; padding-left: 0; padding-right: 0; border-radius: 0; }
   }
 </style>
@@ -532,6 +593,7 @@
   <a href="#hero" class="nav-logo">FGR</a>
   <ul class="nav-links">
     <li><a href="#about" data-i18n="nav.about">About</a></li>
+    <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
     <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
     <li><a href="update_cv.html" class="nav-cta" data-i18n="nav.cv">CV</a></li>
     <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
@@ -544,7 +606,7 @@
   <div class="container">
     <div class="hero-inner">
       <div>
-        <div class="hero-tag fade d1" data-i18n="hero.tag">Available for projects</div>
+        <div class="hero-tag fade d1" data-i18n="hero.tag">Available for internships &amp; projects</div>
         <h1 class="fade d2">
           <span data-i18n="hero.title.line1">Facundo Garcia Rosselli</span><br>
           <em><span data-i18n="hero.title.line2">Software Engineering Student</span></em>
@@ -575,31 +637,18 @@
       </div>
       <div class="about-right">
         <p data-i18n="about.p1">
-          Software Engineering student at Universidad Austral, passionate
-          about learning, building, and adapting to a fast-changing world.
-          Deeply interested in cloud infrastructure, blockchain, bitcoin,
-          and the problems they can solve.
+          Software Engineering student at Universidad Austral focused on scalable
+          backend systems and cloud infrastructure. Eager to learn, build, and
+          tackle new challenges in cloud architecture, distributed systems, and
+          AI integration.
         </p>
         <p data-i18n="about.p2">
-          Active member of the AWS Student Builder Group (Core Team),
-          where we train, learn, and then teach AWS services to other
-          students.
+          I stand out for my problem-solving skills, teamwork, and ability
+          to stay calm under pressure while shipping reliable software.
         </p>
         <p data-i18n="about.p3">
-          Active member of the Austral Aerospace Team, where I develop
-          software for data acquisition and real-time processing in a
-          rocket prototype.
-        </p>
-        <p data-i18n="about.p4">
-          I stand out for my problem-solving skills, teamwork, and ability
-          to stay calm under pressure. Looking for opportunities to
-          contribute to challenging projects while continuing to develop
-          my technical and professional skills.
-        </p>
-        <p data-i18n="about.p5">
-          Math olympiad teacher at Colegio Santa María, where I teach
-          5th and 6th graders problem-solving strategies and mathematical
-          thinking.
+          I also teach math olympiad preparation to 5th and 6th graders at
+          Colegio Santa María.
         </p>
         <div class="skills-section">
           <div class="skills-heading" data-i18n="skills.languages">Languages</div>
@@ -607,9 +656,9 @@
             <div class="skill-item">Java</div>
             <div class="skill-item">Kotlin</div>
             <div class="skill-item">Python</div>
-            <div class="skill-item">Rust</div>
-
             <div class="skill-item">TypeScript</div>
+            <div class="skill-item">Rust</div>
+            <div class="skill-item">C/C++</div>
           </div>
           <div class="skills-section" style="margin-top:1.25rem;">
             <div class="skills-heading" data-i18n="skills.frameworks">Frameworks</div>
@@ -622,7 +671,7 @@
             </div>
           </div>
           <div class="skills-section" style="margin-top:1.25rem;">
-            <div class="skills-heading" data-i18n="skills.tools">Other tools</div>
+            <div class="skills-heading" data-i18n="skills.tools">Cloud &amp; Tools</div>
             <div class="skills-grid">
               <div class="skill-item">AWS</div>
               <div class="skill-item">Azure</div>
@@ -631,13 +680,15 @@
               <div class="skill-item">PostgreSQL</div>
               <div class="skill-item">MongoDB</div>
               <div class="skill-item">Redis</div>
+              <div class="skill-item">Nginx</div>
+              <div class="skill-item">CI/CD</div>
               <div class="skill-item">Git</div>
             </div>
           </div>
           <div class="skills-section" style="margin-top:1.25rem;">
             <div class="skills-heading" data-i18n="skills.certs">Certifications</div>
             <div class="skills-grid">
-              <div class="skill-item" data-i18n="skills.certs.aws">AWS Certified Cloud Practitioner</div>
+              <div class="skill-item" data-i18n="skills.certs.aws">AWS Certified Cloud Practitioner (CLF-C02) · Dec 2026</div>
             </div>
           </div>
         </div>
@@ -646,11 +697,49 @@
   </div>
 </section>
 
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-meta">
+      <span class="section-num">02</span>
+      <span class="section-line"></span>
+      <span class="section-title-sm" data-i18n="exp.meta">Experience</span>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-row">
+        <div class="exp-date" data-i18n="exp.1.date">Mar 2026 – Dec 2026</div>
+        <div>
+          <div class="exp-role" data-i18n="exp.1.role">Core Team &amp; Event Organizer</div>
+          <div class="exp-org">AWS Student Builder Group Austral · Buenos Aires, Argentina</div>
+          <ul class="exp-bullets">
+            <li data-i18n="exp.1.li1">Co-organized 7 technical events for 60+ students, ranging from introductory AWS sessions and hands-on workshops to autonomous agents with Strands.</li>
+            <li data-i18n="exp.1.li2">Learned new cloud and AI technologies on-demand and taught them to beginners, explaining complex topics in simple terms.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="exp-date" data-i18n="exp.2.date">Aug 2025 – Present</div>
+        <div>
+          <div class="exp-role" data-i18n="exp.2.role">Electronics System Developer</div>
+          <div class="exp-org">Austral Aerospace Team · Buenos Aires, Argentina</div>
+          <ul class="exp-bullets">
+            <li data-i18n="exp.2.li1">Designed a dual-microcontroller (2 ESP32) firmware architecture in C/C++ for sensor reading, parachute deployment logic, and SD data logging; competed in DACE (ACEMA Argentina) with a rocket reaching ~450m.</li>
+            <li data-i18n="exp.2.li2">Introduced an iterative noise-reduction algorithm (Kalman filter) to increase sensor precision and apogee detection reliability.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
     <div class="section-meta">
-      <span class="section-num">02</span>
+      <span class="section-num">03</span>
       <span class="section-line"></span>
       <span class="section-title-sm" data-i18n="projects.meta">Projects</span>
     </div>
@@ -660,8 +749,52 @@
         <div class="project-index">01</div>
         <div class="project-body">
           <div class="project-featured-badge" data-i18n="projects.featured">Featured</div>
-          <div class="project-name">Lemipay</div>
+          <div class="project-name">Gradem8</div>
           <p class="project-desc" data-i18n="projects.01.desc">
+            AI-powered exam grading platform for teachers that automates evaluation
+            following each educator's exact rubric and criteria—accelerating the
+            process while keeping the teacher in full control of the final grade.
+            Built on Firebase (Firestore &amp; Cloud Functions) using agentic coding workflows (MCPs).
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Firebase</span>
+            <span class="project-tag">Firestore</span>
+            <span class="project-tag">Cloud Functions</span>
+            <span class="project-tag">AI</span>
+            <span class="project-tag">MCPs</span>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a href="https://grade-mate-app.vercel.app" target="_blank" rel="noopener" class="project-link"><span data-i18n="projects.app">App</span> <span class="project-link-arrow">↗</span></a>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="project-index">02</div>
+        <div class="project-body">
+          <div class="project-name">Snippet Searcher</div>
+          <p class="project-desc" data-i18n="projects.02.desc">
+            University project for storing and executing code snippets in a
+            custom-built programming language, designed around a microservices
+            architecture with Docker on Azure, CI/CD pipelines, Nginx reverse
+            proxy, and Redis caching.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Docker</span>
+            <span class="project-tag">Azure</span>
+            <span class="project-tag">Microservices</span>
+            <span class="project-tag">CI/CD</span>
+            <span class="project-tag">Nginx</span>
+            <span class="project-tag">Redis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-row">
+        <div class="project-index">03</div>
+        <div class="project-body">
+          <div class="project-name">Lemipay</div>
+          <p class="project-desc" data-i18n="projects.03.desc">
             An expense-sharing and group-treasury app for friends to pool
             funds and invest, featuring Web3 and blockchain integration.
             Built with Rust, Axum and TypeScript.
@@ -675,16 +808,16 @@
           </div>
         </div>
         <div class="project-actions">
-          <a href="https://lemipay.app" class="project-link"><span data-i18n="projects.app">App</span> <span class="project-link-arrow">↗</span></a>
-          <a href="https://github.com/LemiPay" class="project-link"><span data-i18n="projects.github">GitHub</span> <span class="project-link-arrow">↗</span></a>
+          <a href="https://lemipay.app" target="_blank" rel="noopener" class="project-link"><span data-i18n="projects.app">App</span> <span class="project-link-arrow">↗</span></a>
+          <a href="https://github.com/LemiPay" target="_blank" rel="noopener" class="project-link"><span data-i18n="projects.github">GitHub</span> <span class="project-link-arrow">↗</span></a>
         </div>
       </div>
 
       <div class="project-row">
-        <div class="project-index">02</div>
+        <div class="project-index">04</div>
         <div class="project-body">
           <div class="project-name">MovieWeb</div>
-          <p class="project-desc" data-i18n="projects.02.desc">
+          <p class="project-desc" data-i18n="projects.04.desc">
             Full-stack web application with a hybrid database system:
             PostgreSQL for relational management of movies, cast and
             users, and MongoDB to store the real-time activity feed.
@@ -698,7 +831,7 @@
           </div>
         </div>
         <div class="project-actions">
-          <a href="https://github.com/lulibetelu/MovieWebProject" class="project-link"><span data-i18n="projects.github">GitHub</span> <span class="project-link-arrow">↗</span></a>
+          <a href="https://github.com/lulibetelu/MovieWebProject" target="_blank" rel="noopener" class="project-link"><span data-i18n="projects.github">GitHub</span> <span class="project-link-arrow">↗</span></a>
         </div>
       </div>
 
@@ -710,7 +843,7 @@
 <section id="contact">
   <div class="container">
     <div class="section-meta">
-      <span class="section-num">03</span>
+      <span class="section-num">04</span>
       <span class="section-line"></span>
       <span class="section-title-sm" data-i18n="contact.meta">Contact</span>
     </div>
@@ -721,7 +854,7 @@
           <em><span data-i18n="contact.heading.line2">in mind?</span></em>
         </h2>
         <p data-i18n="contact.desc">
-          I'm open to full-time roles, freelance and interesting projects.
+          I'm open to internships, part-time roles, and interesting projects.
           If what you're building needs solid systems, let's talk.
         </p>
         <a href="mailto:facugarciar@gmail.com" class="btn-primary" data-i18n="contact.cta">Send email</a>
@@ -771,40 +904,47 @@
 const translations = {
   es: {
     'nav.about': 'Sobre mí',
+    'nav.experience': 'Experiencia',
     'nav.projects': 'Proyectos',
     'nav.cv': 'CV',
     'nav.contact': 'Contacto',
-    'hero.tag': 'Disponible para proyectos',
+    'hero.tag': 'Disponible para pasantías y proyectos',
     'hero.title.line1': 'Facundo Garcia Rosselli',
-    'hero.title.line2': 'Estudiante de Ingeniería Informática',
+    'hero.title.line2': 'Estudiante de Ingeniería en Software',
     'hero.cta.cv': 'Ver CV',
     'hero.cta.projects': 'Ver proyectos',
-    'hero.stat.projects': 'Proyectos destacados',
-    'hero.stat.orgs': 'Organizaciones activas',
-    'hero.stat.langs': 'Lenguajes de programación',
     'about.meta': 'Sobre mí',
     'about.label.line1': 'Construyo cosas',
     'about.label.line2': 'que importan.',
-    'about.p1': 'Estudiante de Ingeniería en Software en la Universidad Austral, apasionado por aprender, construir y adaptarme al mundo tan cambiante. Muy interesado por la nube y construir soluciones de infraestructura en ella. También me interesa cómo funciona la blockchain, bitcoin y la cantidad de problemas que puede solucionar.',
-    'about.p2': 'Miembro activo del AWS Student Builder Group (Core Team) en el cual nos capacitamos, aprendemos y luego enseñamos acerca de los servicios de AWS a otros estudiantes.',
-    'about.p3': 'Miembro activo del Austral Aerospace Team, donde desarrollo software para adquisición de datos y procesamiento en tiempo real en un prototipo de cohete.',
-    'about.p4': 'Me destaco por mi capacidad de resolver problemas, trabajar en equipo y mantener la calma bajo presión. Busco oportunidades donde pueda contribuir a proyectos desafiantes mientras sigo desarrollando mis habilidades técnicas y profesionales.',
-    'about.p5': 'Profesor de olimpiadas de matemática en el Colegio Santa María, donde enseño a chicos de 5to y 6to grado estrategias de resolución de problemas y pensamiento matemático.',
+    'about.p1': 'Estudiante de Ingeniería en Software en la Universidad Austral, enfocado en sistemas backend escalables e infraestructura cloud. Con ganas de aprender, construir y enfrentar desafíos en arquitectura cloud, sistemas distribuidos e integración de IA.',
+    'about.p2': 'Me destaco por mi capacidad para resolver problemas, trabajar en equipo y mantener la calma bajo presión mientras entrego software confiable.',
+    'about.p3': 'También soy profesor de olimpiadas de matemática para chicos de 5to y 6to grado en el Colegio Santa María.',
     'skills.languages': 'Lenguajes',
     'skills.frameworks': 'Frameworks',
-    'skills.tools': 'Otras herramientas',
+    'skills.tools': 'Cloud y Herramientas',
     'skills.certs': 'Certificaciones',
-    'skills.certs.aws': 'AWS Certified Cloud Practitioner',
+    'skills.certs.aws': 'AWS Certified Cloud Practitioner (CLF-C02) · Dic 2026',
+    'exp.meta': 'Experiencia',
+    'exp.1.date': 'Mar 2026 – Dic 2026',
+    'exp.1.role': 'Core Team y Organizador de Eventos',
+    'exp.1.li1': 'Co-organicé 7 eventos técnicos para más de 60 estudiantes, desde sesiones introductorias y workshops prácticos de AWS hasta agentes autónomos con Strands.',
+    'exp.1.li2': 'Aprendí nuevas tecnologías de cloud e IA on-demand y las enseñé a principiantes, explicando temas complejos en términos simples.',
+    'exp.2.date': 'Ago 2025 – Actualidad',
+    'exp.2.role': 'Desarrollador de Sistemas Electrónicos',
+    'exp.2.li1': 'Diseñé una arquitectura de firmware dual (2 ESP32) en C/C++ para lectura de sensores, lógica de activación de paracaídas y registro en SD; competí en DACE (ACEMA Argentina) alcanzando ~450m.',
+    'exp.2.li2': 'Introduje un algoritmo iterativo de reducción de ruido (filtro de Kalman) para mejorar la precisión de los sensores y la confiabilidad en la detección del apogeo.',
     'projects.meta': 'Proyectos',
     'projects.featured': 'Destacado',
-    'projects.01.desc': 'Aplicación de gastos compartidos y tesorería grupal para que amigos junten fondos e inviertan, con integración Web3 y blockchain. Construida con Rust, Axum y TypeScript.',
-    'projects.02.desc': 'Aplicación web full-stack con sistema de base de datos híbrido: PostgreSQL para el manejo relacional de películas, reparto y usuarios, y MongoDB para almacenar el feed de actividad en tiempo real.',
+    'projects.01.desc': 'Plataforma de corrección de exámenes con IA para docentes que automatiza la evaluación siguiendo al detalle el criterio de cada profesor, acelerando el proceso mientras el docente mantiene siempre la última palabra. Construida sobre Firebase (Firestore y Cloud Functions) con flujos de agentic coding (MCPs).',
+    'projects.02.desc': 'Proyecto universitario para guardar y ejecutar snippets de código con un lenguaje de programación propio, diseñado sobre una arquitectura de microservicios con Docker en Azure, pipelines de CI/CD, Nginx como reverse proxy y caché con Redis.',
+    'projects.03.desc': 'Aplicación de gastos compartidos y tesorería grupal para que amigos junten fondos e inviertan, con integración Web3 y blockchain. Construida con Rust, Axum y TypeScript.',
+    'projects.04.desc': 'Aplicación web full-stack con sistema de base de datos híbrido: PostgreSQL para el manejo relacional de películas, reparto y usuarios, y MongoDB para almacenar el feed de actividad en tiempo real.',
     'projects.github': 'GitHub',
     'projects.app': 'App',
     'contact.meta': 'Contacto',
     'contact.heading.line1': '¿Tenés algo',
     'contact.heading.line2': 'en mente?',
-    'contact.desc': 'Estoy abierto a roles full-time, freelance y proyectos interesantes. Si lo que estás construyendo requiere sistemas sólidos, hablemos.',
+    'contact.desc': 'Estoy abierto a pasantías, roles part-time y proyectos interesantes. Si lo que estás construyendo requiere sistemas sólidos, hablemos.',
     'contact.cta': 'Enviar email',
   }
 };
